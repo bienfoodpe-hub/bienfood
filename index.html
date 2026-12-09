@@ -2285,12 +2285,6 @@ body.catalog-mode #catalogBackBar { display: flex; }
                             <span id="qvWhatsAppText" class="block text-[11px] text-emerald-800/80">Escríbenos a nuestro WhatsApp</span>
                         </span>
                     </button>
-
-                    <!-- NUEVO: enlace propio del producto -->
-                    <button id="qvCopyLinkBtn" type="button" onclick="qvCopyProductLink()" class="w-full flex items-center justify-center gap-2 bg-white border border-slate-200 rounded-xl p-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors">
-                        <i class="fa-solid fa-link text-[11px]"></i>
-                        <span>Copiar enlace del producto</span>
-                    </button>
                 </div>
             </div>
             </div>
@@ -6795,14 +6789,6 @@ function setAdminSaveStatus(state) {
             return candidate;
         }
 
-        function bfProductUrl(p) {
-            var slug = p && (p.slug || bfEnsureLocalSlug(p));
-            // Dentro de Apps Script la dirección es la de un marco interno: se usa siempre el dominio real de la tienda.
-            var inAppsScript = /googleusercontent\.com|script\.google\.com/.test(location.hostname);
-            var base = inAppsScript ? 'https://bienfood.pe/' : (location.origin + location.pathname);
-            return slug ? base + '?producto=' + encodeURIComponent(slug) : base;
-        }
-
         function bfSyncProductUrl(p) {
             try {
                 var url = new URL(location.href);
@@ -6832,25 +6818,6 @@ function setAdminSaveStatus(state) {
             setTimeout(function () { openQuickViewModal(prod.id); }, 150);
         }
 
-        function qvCopyProductLink() {
-            var prod = (storeData.products || []).find(function (p) { return p.id === qvOpenProductId; });
-            if (!prod) return;
-            var url = bfProductUrl(prod);
-            function done() { showToast('Enlace copiado', 'success'); }
-            function fallback() {
-                var ta = document.createElement('textarea');
-                ta.value = url; ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed'; ta.style.opacity = '0';
-                document.body.appendChild(ta); ta.select();
-                var okCopy = false;
-                try { okCopy = document.execCommand('copy'); } catch (e) {}
-                document.body.removeChild(ta);
-                if (okCopy) done(); else window.prompt('Copia este enlace:', url);
-            }
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
-            else fallback();
-        }
-
         function openQuickViewModal(productId) {
             const prod = storeData.products.find(p => p.id === productId);
             if (!prod) return;
@@ -6858,8 +6825,6 @@ function setAdminSaveStatus(state) {
             qvOpenProductId = productId;
             qvOpenPromotionId = null;
             bfSyncProductUrl(prod);
-            const copyLinkBtn = document.getElementById('qvCopyLinkBtn');
-            if (copyLinkBtn) copyLinkBtn.style.display = '';
             qvQty = 1;
             const qtyEl = document.getElementById('qvQtyValue');
             if (qtyEl) qtyEl.textContent = '1';
@@ -7015,8 +6980,6 @@ function setAdminSaveStatus(state) {
             qvOpenPromotionId = promoId;
             qvOpenProductId = null;
             bfSyncProductUrl(null);
-            const copyLinkBtnP = document.getElementById('qvCopyLinkBtn');
-            if (copyLinkBtnP) copyLinkBtnP.style.display = 'none';
             qvQty = 1;
             const qtyEl = document.getElementById('qvQtyValue');
             if (qtyEl) qtyEl.textContent = '1';
