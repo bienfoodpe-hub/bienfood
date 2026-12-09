@@ -2,8 +2,129 @@
 <html lang="es" class="scroll-smooth bf-booting">
 <head>
     <meta charset="UTF-8">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CFNRCYHJ6M"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-CFNRCYHJ6M');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title id="pageTitle">BIEN FOOD - Tienda Saludable & Orgánica VIP</title>
+    <title id="pageTitle">BienFood - Tienda Saludable y Orgánica en Perú</title>
+
+    <!-- SEO Master Tags -->
+    <meta name="description" content="Compra superalimentos, frutos secos, cacao, chocolate, snacks saludables, harinas, tés y suplementos 100% orgánicos en Perú. Envíos a todo el país con BienFood.">
+    <meta name="keywords" content="bienfood, bien food, bienfood.pe, frutos secos, superalimentos, comida organica, suplementos naturales, trujillo, La libertad, Victor larco, Victor Larco Herrera, peru">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://bienfood.pe/" />
+
+    <!-- Favicon (Icono de la pestaña y de Google) -->
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="BienFood" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / WhatsApp / Facebook Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bienfood.pe/">
+    <meta property="og:site_name" content="BienFood">
+    <meta property="og:title" content="BienFood - Tienda Saludable, Orgánica, Natural">
+    <meta property="og:description" content="Superalimentos, frutos secos y productos orgánicos de máxima calidad. Realiza tu pedido en línea con envío a domicilio.">
+    <meta property="og:image" content="https://bienfood.pe/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BienFood - Tienda Saludable, Orgánica, Natural">
+    <meta name="twitter:description" content="Superalimentos, frutos secos y productos orgánicos de máxima calidad.">
+    <meta name="twitter:image" content="https://bienfood.pe/og-image.png">
+
+    <!-- Esquema Estructurado JSON-LD para Google (LocalBusiness) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "GroceryStore",
+      "name": "BienFood",
+      "image": "https://bienfood.pe/og-image.png",
+      "logo": "https://bienfood.pe/favicon-96x96.png",
+      "@id": "https://bienfood.pe/#store",
+      "url": "https://bienfood.pe/",
+      "telephone": "+51999901987",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Trujillo",
+        "addressRegion": "La Libertad",
+        "addressCountry": "PE"
+      }
+    }
+    </script>
+
+
+    <!-- ===== PUENTE CON APPS SCRIPT (reemplaza google.script.run fuera del iframe) =====
+         URL de tu implementación de Apps Script. -->
+    <script>
+    (function () {
+        if (window.google && window.google.script && window.google.script.run) return; // dentro de Apps Script: no hace falta
+        var API_URL = 'https://script.google.com/macros/s/AKfycbx8wWPpHC6QpglDe16h4FMICl2Zegoeq3Icdv1MuWzOgGBz-7y0vOYiCbH14F2_N3fr/exec';
+        var PUBLIC_GET = { loadStoreData: 1, loadFestiveCampaignConfig: 1, getPromoStatus: 1 };
+        var FNS = ['loadStoreData', 'loadFestiveCampaignConfig', 'saveStoreData', 'verifyAdminPin', 'changeAdminPin',
+                   'uploadImage', 'uploadDocument', 'uploadVideo', 'startVideoUpload', 'uploadVideoChunk',
+                   'getReelVideoForPlayback', 'getStoreDataForExport', 'importProductsFromRows',
+                   'getPromoStatus', 'savePromoLead', 'validatePromoCode', 'registerPromoOrder'];
+
+        function call(name, args, ok, fail) {
+            var req;
+            if (API_URL.indexOf('PEGAR_AQUI') === 0) {
+                req = Promise.reject(new Error('Falta configurar la URL de Apps Script (API_URL) en index.html.'));
+            } else if (PUBLIC_GET[name]) {
+                req = fetch(API_URL + '?fn=' + encodeURIComponent(name) + '&_=' + Date.now(), { method: 'GET' });
+            } else {
+                req = fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ fn: name, args: args })
+                });
+            }
+            Promise.resolve(req)
+                .then(function (r) { return r.text(); })
+                .then(function (t) {
+                    var j;
+                    try { j = JSON.parse(t); } catch (e) { throw new Error('Respuesta inválida del servidor.'); }
+                    if (!j || !j.ok) throw new Error((j && j.error) || 'Error del servidor.');
+                    return j.result;
+                })
+                .then(function (res) {
+                    try { if (ok) ok(res); } catch (e) { console.error(e); }
+                }, function (err) {
+                    var e = err instanceof Error ? err : new Error(String(err));
+                    if (fail) { try { fail(e); } catch (e2) { console.error(e2); } }
+                    else console.error(e);
+                });
+        }
+
+        function runner(ok, fail) {
+            var r = {
+                withSuccessHandler: function (f) { return runner(f, fail); },
+                withFailureHandler: function (f) { return runner(ok, f); },
+                withUserObject: function () { return r; }
+            };
+            FNS.forEach(function (name) {
+                r[name] = function () { call(name, Array.prototype.slice.call(arguments), ok, fail); };
+            });
+            return r;
+        }
+
+        window.google = window.google || {};
+        window.google.script = window.google.script || {};
+        window.google.script.run = runner(null, null);
+    })();
+    </script>
 
     <!-- DIAGNÓSTICO TEMPORAL: solo aparece si el script principal tiene un error de sintaxis (pantalla blanca).
          Compara el script recibido con el esperado y muestra la primera zona distinta. Se puede borrar después. -->
@@ -1857,429 +1978,6 @@ body.catalog-mode #catalogBackBar { display: flex; }
 
 </head>
 <body id="storeBody" class="bg-[#f4f8f5] text-slate-800 antialiased selection:bg-[#064e3b] selection:text-white">
-<style id="promoLeadCss">
-#promoLeadOverlay { display:none; position:fixed; inset:0; z-index:2147482000; background:rgba(15,23,42,.6); align-items:center; justify-content:center; padding:16px; }
-#promoLeadBox { position:relative; display:flex; width:100%; max-width:860px; max-height:92vh; background:#fff; border-radius:24px; box-shadow:0 25px 60px rgba(0,0,0,.35); overflow:hidden; font-family:Inter,system-ui,sans-serif; }
-#promoLeadImgWrap { flex:0 0 46%; background:#f5f5f4; align-items:center; justify-content:center; }
-#promoLeadImg { width:100%; height:100%; object-fit:cover; display:none; }
-#promoLeadPanel { flex:1 1 54%; padding:26px 26px 24px; overflow-y:auto; }
-#promoLeadClose { position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:50%; border:0; background:#fff; color:#0f172a; font-size:20px; cursor:pointer; z-index:3; }
-#promoLeadTag { font-size:11px; letter-spacing:.14em; font-weight:800; text-transform:uppercase; }
-#promoLeadTitle { font-size:34px; font-weight:900; line-height:1.05; margin-top:4px; }
-#promoLeadSub { font-size:15px; font-weight:700; margin-top:8px; }
-#promoLeadCtx { font-size:13px; margin-top:8px; line-height:1.45; }
-.promo-input { width:100%; box-sizing:border-box; padding:12px 14px; margin-bottom:10px; border:1px solid #d6d3d1; border-radius:14px; font-size:14px; }
-#promoLeadBtn, #promoCopyBtn { width:100%; padding:14px; border:0; border-radius:14px; font-weight:800; font-size:14px; cursor:pointer; }
-#promoLeadBtn:disabled { opacity:.6; cursor:default; }
-#promoLeadError { color:#fecaca; font-size:12px; font-weight:700; min-height:18px; margin-bottom:6px; }
-#promoLeadLegal { font-size:10px; margin-top:12px; line-height:1.4; }
-#promoCodeBox { border:2px dashed #ffffff; border-radius:16px; padding:16px; text-align:center; margin-bottom:12px; }
-#promoCodeText { font-size:30px; font-weight:900; letter-spacing:.18em; color:#ffffff; }
-#promoDoneText { font-size:13px; margin-bottom:12px; line-height:1.45; }
-@media (max-width: 640px) {
-  #promoLeadBox { flex-direction:column; overflow-y:auto; }
-  #promoLeadImgWrap { flex:0 0 auto; height:170px; }
-  #promoLeadPanel { overflow-y:visible; }
-}
-</style>
-
-<!-- PROMO CÓDIGO ÚNICO (se edita en Admin > Pop-up > Pop-up de código único) -->
-<div id="promoLeadOverlay" data-preview="0" onclick="if(event.target===this) promoClose_()">
-    <div id="promoLeadBox">
-        <button type="button" id="promoLeadClose" onclick="promoClose_()" aria-label="Cerrar">&times;</button>
-        <div id="promoLeadImgWrap"><img id="promoLeadImg" alt=""></div>
-        <div id="promoLeadPanel">
-            <div id="promoLeadTag"></div>
-            <div id="promoLeadTitle"></div>
-            <div id="promoLeadSub"></div>
-            <div id="promoLeadCtx"></div>
-            <div id="promoFormView" style="margin-top:18px;">
-                <input id="promoName" class="promo-input" type="text" maxlength="60">
-                <input id="promoWa" class="promo-input" type="tel" maxlength="15">
-                <input id="promoEmail" class="promo-input" type="email" maxlength="120">
-                <div id="promoLeadError"></div>
-                <button type="button" id="promoLeadBtn" onclick="promoSubmit_()"></button>
-                <p id="promoLeadLegal"></p>
-            </div>
-            <div id="promoDoneView" style="display:none;margin-top:18px;">
-                <div id="promoDoneText"></div>
-                <div id="promoCodeBox"><div id="promoCodeText">BF00000</div></div>
-                <button type="button" id="promoCopyBtn" onclick="promoCopy_()">Copiar código</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script id="promoScript">
-var promoStatus = null;
-var promoCart = null;
-var promoAdminImageUrl = '';
-var PROMO_LEAD_KEY = 'BF_PROMO_LEAD_V1';
-var PROMO_CODE_KEY = 'BF_PROMO_CODE_V1';
-
-var PROMO_DEFAULTS = {
-    tag: 'PROMOCIÓN',
-    title: '',
-    subtitle: 'En toda la web.',
-    context: 'Déjanos tus datos y recibe tu código personal.',
-    legal: 'Al enviar aceptas recibir ofertas por correo y WhatsApp.',
-    btnLabel: 'Quiero mi código',
-    phName: 'Tu nombre',
-    phWa: 'WhatsApp (opcional)',
-    phEmail: 'Tu correo',
-    successText: 'Pégalo en el campo "¿Tienes código?" de tu carrito. Es de un solo uso. También te lo enviamos a tu correo.',
-    bgColor: '#064e3b',
-    tagColor: '#fbbf24',
-    titleColor: '#ffffff',
-    subtitleColor: '#ffffff',
-    contextColor: '#e7e5e4',
-    fieldBg: '#ffffff',
-    fieldText: '#0f172a',
-    fieldPlaceholder: '#94a3b8',
-    btnBg: '#f59e0b',
-    btnTextColor: '#064e3b',
-    legalColor: '#a8a29e'
-};
-
-var PROMO_FIELDS = ['percent', 'tag', 'title', 'subtitle', 'context', 'legal', 'btnLabel', 'phName', 'phWa', 'phEmail', 'successText',
-    'bgColor', 'tagColor', 'titleColor', 'subtitleColor', 'contextColor', 'fieldBg', 'fieldText', 'fieldPlaceholder',
-    'btnBg', 'btnTextColor', 'legalColor'];
-
-function promoClearLocal_() { try { localStorage.removeItem(PROMO_CODE_KEY); } catch (e) {} }
-
-function promoApplyDesign_(src, percent) {
-    var d = Object.assign({}, PROMO_DEFAULTS);
-    Object.keys(src || {}).forEach(function (k) {
-        if (src[k] !== '' && src[k] !== null && src[k] !== undefined) d[k] = src[k];
-    });
-
-    function el(id) { return document.getElementById(id); }
-    function setT(id, t) { var e = el(id); if (e) e.innerText = t; }
-    function setS(id, prop, v) { var e = el(id); if (e) e.style[prop] = v; }
-
-    setT('promoLeadTag', d.tag);
-    setT('promoLeadTitle', d.title || ((percent || 0) + '% OFF'));
-    setT('promoLeadSub', d.subtitle);
-    setT('promoLeadCtx', d.context);
-    setT('promoLeadLegal', d.legal);
-    setT('promoLeadBtn', d.btnLabel);
-    setT('promoDoneText', d.successText);
-    if (el('promoName')) el('promoName').placeholder = d.phName;
-    if (el('promoWa')) el('promoWa').placeholder = d.phWa;
-    if (el('promoEmail')) el('promoEmail').placeholder = d.phEmail;
-
-    var img = el('promoLeadImg');
-    var wrap = el('promoLeadImgWrap');
-    if (d.imageUrl) {
-        if (img) { img.src = d.imageUrl; img.style.display = 'block'; }
-        if (wrap) wrap.style.display = 'flex';
-    } else {
-        if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
-        if (wrap) wrap.style.display = 'none';
-    }
-
-    setS('promoLeadPanel', 'background', d.bgColor);
-    setS('promoLeadTag', 'color', d.tagColor);
-    setS('promoLeadTitle', 'color', d.titleColor);
-    setS('promoLeadSub', 'color', d.subtitleColor);
-    setS('promoLeadCtx', 'color', d.contextColor);
-    setS('promoLeadLegal', 'color', d.legalColor);
-    setS('promoDoneText', 'color', d.contextColor);
-    ['promoName', 'promoWa', 'promoEmail'].forEach(function (id) {
-        setS(id, 'background', d.fieldBg);
-        setS(id, 'color', d.fieldText);
-    });
-    setS('promoLeadBtn', 'background', d.btnBg);
-    setS('promoLeadBtn', 'color', d.btnTextColor);
-    setS('promoCopyBtn', 'background', d.btnBg);
-    setS('promoCopyBtn', 'color', d.btnTextColor);
-
-    var st = el('promoLeadStyleDyn');
-    if (!st) {
-        st = document.createElement('style');
-        st.id = 'promoLeadStyleDyn';
-        document.head.appendChild(st);
-    }
-    st.textContent = '#promoLeadBox .promo-input::placeholder { color: ' + d.fieldPlaceholder + '; opacity: 1; }';
-}
-
-
-function promoAdminInjectPercent_() {
-    var block = document.getElementById('promoAdminBlock');
-    if (!block || document.getElementById('pa_percent')) return;
-    var wrap = document.createElement('div');
-    wrap.innerHTML = '<label class="block text-[11px] font-bold text-slate-600 mb-1">Descuento (%) de la promoción</label>' +
-        '<input type="number" min="1" max="99" step="1" id="pa_percent" oninput="promoAdminLive_()" ' +
-        'class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">';
-    block.insertBefore(wrap, block.children[2] || null);
-}
-
-function promoInit_() {
-    if (!(window.google && google.script && google.script.run)) return;
-    promoAdminInjectPercent_();
-
-    google.script.run
-        .withSuccessHandler(function (st) {
-            promoStatus = st;
-            if (!st) return;
-            promoApplyDesign_((st.design || {}), st.percent);
-            if (!st.active) return;
-            if (localStorage.getItem(PROMO_LEAD_KEY)) return;
-            setTimeout(function () { promoOpenLead_(); }, 800);
-        })
-        .getPromoStatus();
-
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(PROMO_CODE_KEY)); } catch (e) { saved = null; }
-    if (saved && saved.code) {
-        google.script.run
-            .withSuccessHandler(function (res) {
-                if (res && res.ok) { promoCart = { code: res.code, percent: res.percent }; }
-                else { promoCart = null; promoClearLocal_(); }
-                updateCartUI();
-            })
-            .validatePromoCode(saved.code);
-    }
-}
-
-function promoOpenLead_() {
-    var ov = document.getElementById('promoLeadOverlay');
-    if (!ov) return;
-    ov.dataset.preview = '0';
-    var store = document.getElementById('storePopupOverlay');
-    if (store && store.style.display === 'flex') {
-        store.dataset.promoHid = '1';
-        store.style.display = 'none';
-    }
-    document.getElementById('promoFormView').style.display = 'block';
-    document.getElementById('promoDoneView').style.display = 'none';
-    document.getElementById('promoLeadError').innerText = '';
-    ov.style.display = 'flex';
-}
-
-function promoClose_() {
-    var ov = document.getElementById('promoLeadOverlay');
-    if (ov) ov.style.display = 'none';
-    var store = document.getElementById('storePopupOverlay');
-    if (store && store.dataset.promoHid === '1') {
-        store.dataset.promoHid = '';
-        store.style.display = 'flex';
-    }
-}
-
-function promoSubmit_() {
-    var err = document.getElementById('promoLeadError');
-    var btn = document.getElementById('promoLeadBtn');
-    var ov = document.getElementById('promoLeadOverlay');
-    err.innerText = '';
-
-    if (ov && ov.dataset.preview === '1') {
-        err.innerText = 'Vista previa: aquí no se genera código.';
-        return;
-    }
-
-    var name = document.getElementById('promoName').value.trim();
-    var wa = document.getElementById('promoWa').value.trim();
-    var email = document.getElementById('promoEmail').value.trim();
-
-    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        err.innerText = 'Escribe tu nombre y un correo válido.';
-        return;
-    }
-
-    var label = btn.innerText;
-    btn.disabled = true;
-    btn.innerText = 'Enviando...';
-
-    google.script.run
-        .withSuccessHandler(function (res) {
-            btn.disabled = false;
-            btn.innerText = label;
-            if (!res || !res.ok) {
-                err.innerText = (res && res.reason) || 'No se pudo generar tu código.';
-                return;
-            }
-            try { localStorage.setItem(PROMO_LEAD_KEY, '1'); } catch (e) {}
-            document.getElementById('promoCodeText').innerText = res.code;
-            document.getElementById('promoFormView').style.display = 'none';
-            document.getElementById('promoDoneView').style.display = 'block';
-        })
-        .withFailureHandler(function () {
-            btn.disabled = false;
-            btn.innerText = label;
-            err.innerText = 'Error de conexión. Intenta de nuevo.';
-        })
-        .savePromoLead({ name: name, whatsapp: wa, email: email });
-}
-
-function promoCopy_() {
-    var code = document.getElementById('promoCodeText').innerText.trim();
-    var btn = document.getElementById('promoCopyBtn');
-    var ok = function () {
-        btn.innerText = '¡Copiado!';
-        setTimeout(function () { btn.innerText = 'Copiar código'; }, 1600);
-    };
-    var fallback = function () {
-        var t = document.createElement('textarea');
-        t.value = code;
-        t.setAttribute('readonly', '');
-        t.style.position = 'fixed';
-        t.style.opacity = '0';
-        document.body.appendChild(t);
-        t.select();
-        try { document.execCommand('copy'); ok(); }
-        catch (e) { showToast('Copia tu código: ' + code, 'info'); }
-        document.body.removeChild(t);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(ok, fallback);
-    } else {
-        fallback();
-    }
-}
-
-function promoApplyFromCart_(raw) {
-    var code = String(raw || '').trim().toUpperCase();
-    setCouponFeedback('Verificando código...', true);
-    if (!(window.google && google.script && google.script.run)) {
-        setCouponFeedback('No se pudo verificar el código.', false);
-        return;
-    }
-    google.script.run
-        .withSuccessHandler(function (res) {
-            if (!res || !res.ok) {
-                promoCart = null;
-                promoClearLocal_();
-                setCouponFeedback((res && res.reason) || 'El código no es válido.', false);
-                updateCartUI();
-                return;
-            }
-            appliedCoupon = null;
-            try { localStorage.removeItem(COUPON_STORAGE_KEY); } catch (e) {}
-            promoCart = { code: res.code, percent: res.percent };
-            try { localStorage.setItem(PROMO_CODE_KEY, JSON.stringify(promoCart)); } catch (e) {}
-            var input = document.getElementById('cartCouponInput');
-            if (input) input.value = res.code;
-            setCouponFeedback('Código ' + res.code + ' aplicado: ' + res.percent + '% OFF', true);
-            updateCartUI();
-            showToast('Código aplicado: ' + res.percent + '% OFF', 'success', { client: true });
-        })
-        .withFailureHandler(function () {
-            setCouponFeedback('No se pudo verificar el código. Intenta de nuevo.', false);
-        })
-        .validatePromoCode(code);
-}
-
-function registerOrderInSheet_(payload) {
-    try {
-        if (window.google && google.script && google.script.run) {
-            google.script.run
-                .withFailureHandler(function (e) { console.error('Pedido no registrado:', e); })
-                .registerPromoOrder(payload);
-        }
-    } catch (e) { console.error(e); }
-}
-
-/* ---------- ADMIN: editor del pop-up de código (pestaña Pop-up) ---------- */
-function promoAdminRead_() {
-    var d = {};
-    PROMO_FIELDS.forEach(function (k) {
-        var e = document.getElementById('pa_' + k);
-        if (e) d[k] = e.value;
-    });
-    d.imageUrl = promoAdminImageUrl;
-    return d;
-}
-
-function promoAdminRefreshImg_() {
-    var img = document.getElementById('pa_imgPreview');
-    if (!img) return;
-    if (promoAdminImageUrl) { img.src = promoAdminImageUrl; img.style.display = 'block'; }
-    else { img.removeAttribute('src'); img.style.display = 'none'; }
-}
-
-function promoAdminFill_() {
-    var sd = (typeof storeData !== 'undefined' && storeData) ? storeData : {};
-    var saved = sd.promoPopup || {};
-    var d = Object.assign({}, PROMO_DEFAULTS, saved);
-    PROMO_FIELDS.forEach(function (k) {
-        var e = document.getElementById('pa_' + k);
-        if (e) e.value = (d[k] !== undefined && d[k] !== null) ? d[k] : '';
-    });
-    var pe = document.getElementById('pa_percent');
-    if (pe && !(saved.percent)) pe.value = promoStatus ? promoStatus.percent : '';
-    promoAdminImageUrl = saved.imageUrl || '';
-    promoAdminRefreshImg_();
-}
-
-function promoAdminLive_() {
-    var pct = promoStatus ? promoStatus.percent : 0;
-    promoApplyDesign_(promoAdminRead_(), pct);
-}
-
-function promoAdminPreview_() {
-    promoAdminLive_();
-    var ov = document.getElementById('promoLeadOverlay');
-    if (!ov) return;
-    document.getElementById('promoFormView').style.display = 'block';
-    document.getElementById('promoDoneView').style.display = 'none';
-    document.getElementById('promoLeadError').innerText = '';
-    ov.dataset.preview = '1';
-    ov.style.display = 'flex';
-}
-
-function promoAdminSave_() {
-    var d = promoAdminRead_();
-    var pct = Number(d.percent);
-    if (!(pct >= 1 && pct <= 99)) {
-        showToast('El descuento debe ser un número entre 1 y 99.', 'error');
-        return;
-    }
-    d.percent = String(Math.round(pct));
-    storeData.promoPopup = d;
-    saveStoreData();
-    showToast('Pop-up de código guardado. Se verá en la web al recargar.', 'success');
-}
-
-function promoAdminUpload_(event) {
-    var file = event.target.files[0];
-    if (!file) return;
-    if (!(window.google && google.script && google.script.run)) {
-        showToast('La subida requiere ejecutar la tienda desde Apps Script.', 'error');
-        return;
-    }
-    showToast('Subiendo imagen del pop-up...', 'info');
-    var reader = new FileReader();
-    reader.onload = function (e) {
-        google.script.run
-            .withSuccessHandler(function (url) {
-                promoAdminImageUrl = url;
-                promoAdminRefreshImg_();
-                promoAdminLive_();
-                showToast('Imagen subida. Recuerda guardar el pop-up.', 'success');
-            })
-            .withFailureHandler(function (err) {
-                console.error(err);
-                showToast('Error al subir la imagen del pop-up.', 'error');
-            })
-            .uploadImage(e.target.result, file.name, window.adminToken);
-    };
-    readImageForUpload(file, reader);
-}
-
-window.addEventListener('load', promoInit_);
-
-setInterval(function () {
-    var ov = document.getElementById('promoLeadOverlay');
-    var store = document.getElementById('storePopupOverlay');
-    if (ov && store && ov.style.display === 'flex' && store.style.display === 'flex') {
-        store.dataset.promoHid = '1';
-        store.style.display = 'none';
-    }
-}, 200);
-</script>
-
-
 
     <!-- Top Banner -->
     <div id="topBanner" class="anim-target bg-[#064e3b] text-white text-xs font-semibold py-2.5 px-4 tracking-wide z-30 relative shadow-sm">
@@ -7099,7 +6797,9 @@ function setAdminSaveStatus(state) {
 
         function bfProductUrl(p) {
             var slug = p && (p.slug || bfEnsureLocalSlug(p));
-            var base = location.origin + location.pathname;
+            // Dentro de Apps Script la dirección es la de un marco interno: se usa siempre el dominio real de la tienda.
+            var inAppsScript = /googleusercontent\.com|script\.google\.com/.test(location.hostname);
+            var base = inAppsScript ? 'https://bienfood.pe/' : (location.origin + location.pathname);
             return slug ? base + '?producto=' + encodeURIComponent(slug) : base;
         }
 
@@ -7839,7 +7539,16 @@ function setAdminSaveStatus(state) {
         
 function applyClientMode() {
     try {
-        if (!(window.google && google.script && google.script.url && google.script.url.getLocation)) { return; }
+        if (!(window.google && google.script && google.script.url && google.script.url.getLocation)) {
+            // Tienda en bienfood.pe (sin iframe): el panel admin solo se muestra con ?view=admin
+            var qs = new URLSearchParams(window.location.search);
+            if (String(qs.get('view') || '').trim().toLowerCase() === 'admin') { return; }
+            ['adminBtnToggle', 'adminDrawer', 'pinModal'].forEach(function(id) {
+                var element = document.getElementById(id);
+                if (element) { element.remove(); }
+            });
+            return;
+        }
         google.script.url.getLocation(function(location) {
             var view = location && location.parameter ? location.parameter.view : undefined;
             if (view === undefined && location && location.parameters && location.parameters.view) {
@@ -11201,7 +10910,7 @@ function applyClientMode() {
             var sOn = lpBlockOn(s.subtitle);
             var dOn = lpBlockOn(s.description);
             var clickable = lpActionValid(s);
-            var bOn = !!(s.button.visible && s.button.text);
+            var bOn = s.button.visible && s.button.text && (clickable || opts.preview);
 
             var sHtml = sOn ? '<p class="lp-s' + lpBlockCls(s.subtitle) + '" data-anim="' + s.subtitle.anim + '" style="' + esc(lpTextStyle(s.subtitle, 'subtitle', 0)) + '">' + lpBlockInner(s.subtitle) + '</p>' : '';
             var hHtml = hOn ? '<h2 class="lp-h' + lpBlockCls(s.headline) + '" data-anim="' + s.headline.anim + '" style="' + esc(lpTextStyle(s.headline, 'headline', 0)) + '">' + lpBlockInner(s.headline) + '</h2>' : '';
@@ -11374,21 +11083,20 @@ function applyClientMode() {
         function lpRunSlideAction(slide) {
             if (!slide) return;
             var b = slide.button;
-            if (b.action === 'url' && lpSafeUrl(b.url)) {
-                window.open(lpSafeUrl(b.url), '_blank', 'noopener,noreferrer');
-            } else if (b.action === 'category' && b.categoryId) {
+            if (b.action === 'url') {
+                var u = lpSafeUrl(b.url);
+                if (u) window.open(u, '_blank', 'noopener,noreferrer');
+            } else if (b.action === 'category') {
                 lpGoToCategory(b.categoryId);
-            } else if (b.action === 'family' && b.familyId) {
+            } else if (b.action === 'family') {
                 lpGoToFamily(b.familyId);
             } else if (b.action === 'whatsapp') {
                 lpOpenWhatsApp(b.whatsappText);
-            } else {
-                navMenuShowAllProducts();
             }
         }
 
         function lpDescribeAction(slide) {
-            if (!slide || !lpActionValid(slide)) return 'Este slide no tiene destino: el botón llevará al catálogo completo.';
+            if (!slide || !lpActionValid(slide)) return 'Este slide no tiene destino: el botón no aparece en la tienda hasta que elijas uno.';
             var b = slide.button;
             if (b.action === 'url') return 'El botón abrirá: ' + lpSafeUrl(b.url);
             if (b.action === 'category') {
@@ -11732,7 +11440,7 @@ function applyClientMode() {
                 { title: 'Botón de llamado a la acción', fields: [
                     { p: 'button.visible', t: 'check', l: 'Mostrar botón en este slide' },
                     { p: 'button.text', t: 'text', l: 'Texto del botón', wide: true, max: 40 },
-                    { p: 'button.action', t: 'select', l: 'Al pulsar el botón', wide: true, opts: [['none', 'Ir al catálogo completo (por defecto)'], ['category', 'Ir a una categoría de la tienda'], ['family', 'Ir a una familia / clasificación'], ['url', 'Ir a una URL o parte de mi web'], ['whatsapp', 'Abrir WhatsApp']] },
+                    { p: 'button.action', t: 'select', l: 'Al pulsar el botón', wide: true, opts: [['none', 'Sin destino (el botón no se muestra)'], ['category', 'Ir a una categoría de la tienda'], ['family', 'Ir a una familia / clasificación'], ['url', 'Ir a una URL o parte de mi web'], ['whatsapp', 'Abrir WhatsApp']] },
                     { p: 'button.categoryId', t: 'cat', l: 'Categoría de la tienda', wide: true, when: 'button.action=category' },
                     { p: 'button.familyId', t: 'fam', l: 'Familia / clasificación', wide: true, when: 'button.action=family' },
                     { p: 'button.url', t: 'text', l: 'URL de destino (https...)', wide: true, max: 500, when: 'button.action=url' },
@@ -12240,6 +11948,7 @@ function applyClientMode() {
                 var withImg = cfg.slides.filter(function (x) { return x.imageUrl || x.mobileImageUrl; }).length;
                 note.textContent = (cfg.enabled ? '' : 'La landing está desactivada: la tienda muestra el héroe original. ') +
                     (withImg === 0 ? 'Aún no hay imágenes: se muestra solo el fondo y los textos. ' : '') +
+                    (s && s.button.visible && !lpActionValid(s) ? 'Ojo: en la tienda el botón de este slide solo aparece si eliges un destino. ' : '') +
                     'Usa las flechas para recorrer los slides o «Probar» para ver la transición.';
             }
             lpFitPreview();
@@ -15965,23 +15674,507 @@ if (document.readyState !== 'loading') { applyClientMode(); }
         }
     };
 })();
+</script>
+<!-- BienFood: eventos de Google Analytics -->
+<script>
+window.addEventListener('load', function () {
+  function ga(name, params) {
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+  var last = {};
+  function once(key, fn) {
+    var now = Date.now();
+    if (last[key] && now - last[key] < 600) return;
+    last[key] = now;
+    fn();
+  }
+  function wrap(fnName, before) {
+    var original = window[fnName];
+    if (typeof original !== 'function') return;
+    window[fnName] = function () {
+      try { before.apply(null, arguments); } catch (e) {}
+      return original.apply(this, arguments);
+    };
+  }
+  function findProduct(id) {
+    try {
+      return (storeData.products || []).find(function (p) { return String(p.id) === String(id); });
+    } catch (e) { return null; }
+  }
+  function onAddToCart(productId) {
+    once('add_' + productId, function () {
+      var p = findProduct(productId);
+      ga('add_to_cart', {
+        currency: 'PEN',
+        items: [{ item_id: String(productId), item_name: p ? p.name : String(productId) }]
+      });
+    });
+  }
+  wrap('addToCart', onAddToCart);
+  wrap('scAddToCart', onAddToCart);
+  wrap('sendWhatsAppOrder', function () {
+    if (!shoppingCart || !shoppingCart.length) return;
+    var total = 0;
+    var items = shoppingCart.map(function (it) {
+      var qty = Math.max(1, Number(it.qty) || 1);
+      var price = Number(it.price) || 0;
+      total += price * qty;
+      return {
+        item_id: String(it.productId),
+        item_name: it.productName,
+        item_variant: (it.presentationSize || '') + ' ' + (it.presentationUnit || ''),
+        price: price,
+        quantity: qty
+      };
+    });
+    ga('begin_checkout', { currency: 'PEN', value: Number(total.toFixed(2)), items: items });
+    ga('click_whatsapp', { origen: 'carrito', value: Number(total.toFixed(2)), currency: 'PEN' });
+  });
+  wrap('orderProductWhatsApp', function (productId) {
+    var p = findProduct(productId);
+    ga('click_whatsapp', { origen: 'producto', producto: p ? p.name : String(productId) });
+  });
+  wrap('openPopupWhatsApp', function () { ga('click_whatsapp', { origen: 'popup' }); });
+  wrap('qvOpenWhatsAppHelp', function () { ga('click_whatsapp', { origen: 'ayuda' }); });
+  wrap('lpOpenWhatsApp', function () { ga('click_whatsapp', { origen: 'landing' }); });
+  var box = document.getElementById('bfSearchInput');
+  if (box) {
+    var timer;
+    box.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var term = (box.value || '').trim();
+        if (term.length >= 3) ga('search', { search_term: term });
+      }, 1500);
+    });
+  }
+});
+</script>
+<style id="promoLeadCss">
+#promoLeadOverlay { display:none; position:fixed; inset:0; z-index:2147482000; background:rgba(15,23,42,.6); align-items:center; justify-content:center; padding:16px; }
+#promoLeadBox { position:relative; display:flex; width:100%; max-width:860px; max-height:92vh; background:#fff; border-radius:24px; box-shadow:0 25px 60px rgba(0,0,0,.35); overflow:hidden; font-family:Inter,system-ui,sans-serif; }
+#promoLeadImgWrap { flex:0 0 46%; background:#f5f5f4; align-items:center; justify-content:center; }
+#promoLeadImg { width:100%; height:100%; object-fit:cover; display:none; }
+#promoLeadPanel { flex:1 1 54%; padding:26px 26px 24px; overflow-y:auto; }
+#promoLeadClose { position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:50%; border:0; background:#fff; color:#0f172a; font-size:20px; cursor:pointer; z-index:3; }
+#promoLeadTag { font-size:11px; letter-spacing:.14em; font-weight:800; text-transform:uppercase; }
+#promoLeadTitle { font-size:34px; font-weight:900; line-height:1.05; margin-top:4px; }
+#promoLeadSub { font-size:15px; font-weight:700; margin-top:8px; }
+#promoLeadCtx { font-size:13px; margin-top:8px; line-height:1.45; }
+.promo-input { width:100%; box-sizing:border-box; padding:12px 14px; margin-bottom:10px; border:1px solid #d6d3d1; border-radius:14px; font-size:14px; }
+#promoLeadBtn, #promoCopyBtn { width:100%; padding:14px; border:0; border-radius:14px; font-weight:800; font-size:14px; cursor:pointer; }
+#promoLeadBtn:disabled { opacity:.6; cursor:default; }
+#promoLeadError { color:#fecaca; font-size:12px; font-weight:700; min-height:18px; margin-bottom:6px; }
+#promoLeadLegal { font-size:10px; margin-top:12px; line-height:1.4; }
+#promoCodeBox { border:2px dashed #ffffff; border-radius:16px; padding:16px; text-align:center; margin-bottom:12px; }
+#promoCodeText { font-size:30px; font-weight:900; letter-spacing:.18em; color:#ffffff; }
+#promoDoneText { font-size:13px; margin-bottom:12px; line-height:1.45; }
+@media (max-width: 640px) {
+  #promoLeadBox { flex-direction:column; overflow-y:auto; }
+  #promoLeadImgWrap { flex:0 0 auto; height:170px; }
+  #promoLeadPanel { overflow-y:visible; }
+}
+</style>
 
-/* ------------------------- PASO 2 (JS nuevo) ------------------------- */
+<!-- PROMO CÓDIGO ÚNICO (se edita en Admin > Pop-up > Pop-up de código único) -->
+<div id="promoLeadOverlay" data-preview="0" onclick="if(event.target===this) promoClose_()">
+    <div id="promoLeadBox">
+        <button type="button" id="promoLeadClose" onclick="promoClose_()" aria-label="Cerrar">&times;</button>
+        <div id="promoLeadImgWrap"><img id="promoLeadImg" alt=""></div>
+        <div id="promoLeadPanel">
+            <div id="promoLeadTag"></div>
+            <div id="promoLeadTitle"></div>
+            <div id="promoLeadSub"></div>
+            <div id="promoLeadCtx"></div>
+            <div id="promoFormView" style="margin-top:18px;">
+                <input id="promoName" class="promo-input" type="text" maxlength="60">
+                <input id="promoWa" class="promo-input" type="tel" maxlength="15">
+                <input id="promoEmail" class="promo-input" type="email" maxlength="120">
+                <div id="promoLeadError"></div>
+                <button type="button" id="promoLeadBtn" onclick="promoSubmit_()"></button>
+                <p id="promoLeadLegal"></p>
+            </div>
+            <div id="promoDoneView" style="display:none;margin-top:18px;">
+                <div id="promoDoneText"></div>
+                <div id="promoCodeBox"><div id="promoCodeText">BF00000</div></div>
+                <button type="button" id="promoCopyBtn" onclick="promoCopy_()">Copiar código</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 
+<script id="promoScript">
+var promoStatus = null;
+var promoCart = null;
+var promoAdminImageUrl = '';
+var PROMO_LEAD_KEY = 'BF_PROMO_LEAD_V1';
+var PROMO_CODE_KEY = 'BF_PROMO_CODE_V1';
 
+var PROMO_DEFAULTS = {
+    tag: 'PROMOCIÓN',
+    title: '',
+    subtitle: 'En toda la web.',
+    context: 'Déjanos tus datos y recibe tu código personal.',
+    legal: 'Al enviar aceptas recibir ofertas por correo y WhatsApp.',
+    btnLabel: 'Quiero mi código',
+    phName: 'Tu nombre',
+    phWa: 'WhatsApp (opcional)',
+    phEmail: 'Tu correo',
+    successText: 'Pégalo en el campo "¿Tienes código?" de tu carrito. Es de un solo uso. También te lo enviamos a tu correo.',
+    bgColor: '#064e3b',
+    tagColor: '#fbbf24',
+    titleColor: '#ffffff',
+    subtitleColor: '#ffffff',
+    contextColor: '#e7e5e4',
+    fieldBg: '#ffffff',
+    fieldText: '#0f172a',
+    fieldPlaceholder: '#94a3b8',
+    btnBg: '#f59e0b',
+    btnTextColor: '#064e3b',
+    legalColor: '#a8a29e'
+};
+
+var PROMO_FIELDS = ['percent', 'tag', 'title', 'subtitle', 'context', 'legal', 'btnLabel', 'phName', 'phWa', 'phEmail', 'successText',
+    'bgColor', 'tagColor', 'titleColor', 'subtitleColor', 'contextColor', 'fieldBg', 'fieldText', 'fieldPlaceholder',
+    'btnBg', 'btnTextColor', 'legalColor'];
+
+function promoClearLocal_() { try { localStorage.removeItem(PROMO_CODE_KEY); } catch (e) {} }
+
+function promoApplyDesign_(src, percent) {
+    var d = Object.assign({}, PROMO_DEFAULTS);
+    Object.keys(src || {}).forEach(function (k) {
+        if (src[k] !== '' && src[k] !== null && src[k] !== undefined) d[k] = src[k];
+    });
+
+    function el(id) { return document.getElementById(id); }
+    function setT(id, t) { var e = el(id); if (e) e.innerText = t; }
+    function setS(id, prop, v) { var e = el(id); if (e) e.style[prop] = v; }
+
+    setT('promoLeadTag', d.tag);
+    setT('promoLeadTitle', d.title || ((percent || 0) + '% OFF'));
+    setT('promoLeadSub', d.subtitle);
+    setT('promoLeadCtx', d.context);
+    setT('promoLeadLegal', d.legal);
+    setT('promoLeadBtn', d.btnLabel);
+    setT('promoDoneText', d.successText);
+    if (el('promoName')) el('promoName').placeholder = d.phName;
+    if (el('promoWa')) el('promoWa').placeholder = d.phWa;
+    if (el('promoEmail')) el('promoEmail').placeholder = d.phEmail;
+
+    var img = el('promoLeadImg');
+    var wrap = el('promoLeadImgWrap');
+    if (d.imageUrl) {
+        if (img) { img.src = d.imageUrl; img.style.display = 'block'; }
+        if (wrap) wrap.style.display = 'flex';
+    } else {
+        if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
+        if (wrap) wrap.style.display = 'none';
+    }
+
+    setS('promoLeadPanel', 'background', d.bgColor);
+    setS('promoLeadTag', 'color', d.tagColor);
+    setS('promoLeadTitle', 'color', d.titleColor);
+    setS('promoLeadSub', 'color', d.subtitleColor);
+    setS('promoLeadCtx', 'color', d.contextColor);
+    setS('promoLeadLegal', 'color', d.legalColor);
+    setS('promoDoneText', 'color', d.contextColor);
+    ['promoName', 'promoWa', 'promoEmail'].forEach(function (id) {
+        setS(id, 'background', d.fieldBg);
+        setS(id, 'color', d.fieldText);
+    });
+    setS('promoLeadBtn', 'background', d.btnBg);
+    setS('promoLeadBtn', 'color', d.btnTextColor);
+    setS('promoCopyBtn', 'background', d.btnBg);
+    setS('promoCopyBtn', 'color', d.btnTextColor);
+
+    var st = el('promoLeadStyleDyn');
+    if (!st) {
+        st = document.createElement('style');
+        st.id = 'promoLeadStyleDyn';
+        document.head.appendChild(st);
+    }
+    st.textContent = '#promoLeadBox .promo-input::placeholder { color: ' + d.fieldPlaceholder + '; opacity: 1; }';
+}
+
+
+function promoAdminInjectPercent_() {
+    var block = document.getElementById('promoAdminBlock');
+    if (!block || document.getElementById('pa_percent')) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = '<label class="block text-[11px] font-bold text-slate-600 mb-1">Descuento (%) de la promoción</label>' +
+        '<input type="number" min="1" max="99" step="1" id="pa_percent" oninput="promoAdminLive_()" ' +
+        'class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">';
+    block.insertBefore(wrap, block.children[2] || null);
+}
+
+function promoInit_() {
+    if (!(window.google && google.script && google.script.run)) return;
+    promoAdminInjectPercent_();
+
+    google.script.run
+        .withSuccessHandler(function (st) {
+            promoStatus = st;
+            if (!st) return;
+            promoApplyDesign_((st.design || {}), st.percent);
+            if (!st.active) return;
+            if (localStorage.getItem(PROMO_LEAD_KEY)) return;
+            setTimeout(function () { promoOpenLead_(); }, 800);
+        })
+        .getPromoStatus();
+
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(PROMO_CODE_KEY)); } catch (e) { saved = null; }
+    if (saved && saved.code) {
+        google.script.run
+            .withSuccessHandler(function (res) {
+                if (res && res.ok) { promoCart = { code: res.code, percent: res.percent }; }
+                else { promoCart = null; promoClearLocal_(); }
+                updateCartUI();
+            })
+            .validatePromoCode(saved.code);
+    }
+}
+
+function promoOpenLead_() {
+    var ov = document.getElementById('promoLeadOverlay');
+    if (!ov) return;
+    ov.dataset.preview = '0';
+    var store = document.getElementById('storePopupOverlay');
+    if (store && store.style.display === 'flex') {
+        store.dataset.promoHid = '1';
+        store.style.display = 'none';
+    }
+    document.getElementById('promoFormView').style.display = 'block';
+    document.getElementById('promoDoneView').style.display = 'none';
+    document.getElementById('promoLeadError').innerText = '';
+    ov.style.display = 'flex';
+}
+
+function promoClose_() {
+    var ov = document.getElementById('promoLeadOverlay');
+    if (ov) ov.style.display = 'none';
+    var store = document.getElementById('storePopupOverlay');
+    if (store && store.dataset.promoHid === '1') {
+        store.dataset.promoHid = '';
+        store.style.display = 'flex';
+    }
+}
+
+function promoSubmit_() {
+    var err = document.getElementById('promoLeadError');
+    var btn = document.getElementById('promoLeadBtn');
+    var ov = document.getElementById('promoLeadOverlay');
+    err.innerText = '';
+
+    if (ov && ov.dataset.preview === '1') {
+        err.innerText = 'Vista previa: aquí no se genera código.';
+        return;
+    }
+
+    var name = document.getElementById('promoName').value.trim();
+    var wa = document.getElementById('promoWa').value.trim();
+    var email = document.getElementById('promoEmail').value.trim();
+
+    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.innerText = 'Escribe tu nombre y un correo válido.';
+        return;
+    }
+
+    var label = btn.innerText;
+    btn.disabled = true;
+    btn.innerText = 'Enviando...';
+
+    google.script.run
+        .withSuccessHandler(function (res) {
+            btn.disabled = false;
+            btn.innerText = label;
+            if (!res || !res.ok) {
+                err.innerText = (res && res.reason) || 'No se pudo generar tu código.';
+                return;
+            }
+            try { localStorage.setItem(PROMO_LEAD_KEY, '1'); } catch (e) {}
+            document.getElementById('promoCodeText').innerText = res.code;
+            document.getElementById('promoFormView').style.display = 'none';
+            document.getElementById('promoDoneView').style.display = 'block';
+        })
+        .withFailureHandler(function () {
+            btn.disabled = false;
+            btn.innerText = label;
+            err.innerText = 'Error de conexión. Intenta de nuevo.';
+        })
+        .savePromoLead({ name: name, whatsapp: wa, email: email });
+}
+
+function promoCopy_() {
+    var code = document.getElementById('promoCodeText').innerText.trim();
+    var btn = document.getElementById('promoCopyBtn');
+    var ok = function () {
+        btn.innerText = '¡Copiado!';
+        setTimeout(function () { btn.innerText = 'Copiar código'; }, 1600);
+    };
+    var fallback = function () {
+        var t = document.createElement('textarea');
+        t.value = code;
+        t.setAttribute('readonly', '');
+        t.style.position = 'fixed';
+        t.style.opacity = '0';
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); ok(); }
+        catch (e) { showToast('Copia tu código: ' + code, 'info'); }
+        document.body.removeChild(t);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(ok, fallback);
+    } else {
+        fallback();
+    }
+}
+
+function promoApplyFromCart_(raw) {
+    var code = String(raw || '').trim().toUpperCase();
+    setCouponFeedback('Verificando código...', true);
+    if (!(window.google && google.script && google.script.run)) {
+        setCouponFeedback('No se pudo verificar el código.', false);
+        return;
+    }
+    google.script.run
+        .withSuccessHandler(function (res) {
+            if (!res || !res.ok) {
+                promoCart = null;
+                promoClearLocal_();
+                setCouponFeedback((res && res.reason) || 'El código no es válido.', false);
+                updateCartUI();
+                return;
+            }
+            appliedCoupon = null;
+            try { localStorage.removeItem(COUPON_STORAGE_KEY); } catch (e) {}
+            promoCart = { code: res.code, percent: res.percent };
+            try { localStorage.setItem(PROMO_CODE_KEY, JSON.stringify(promoCart)); } catch (e) {}
+            var input = document.getElementById('cartCouponInput');
+            if (input) input.value = res.code;
+            setCouponFeedback('Código ' + res.code + ' aplicado: ' + res.percent + '% OFF', true);
+            updateCartUI();
+            showToast('Código aplicado: ' + res.percent + '% OFF', 'success', { client: true });
+        })
+        .withFailureHandler(function () {
+            setCouponFeedback('No se pudo verificar el código. Intenta de nuevo.', false);
+        })
+        .validatePromoCode(code);
+}
+
+function registerOrderInSheet_(payload) {
+    try {
+        if (window.google && google.script && google.script.run) {
+            google.script.run
+                .withFailureHandler(function (e) { console.error('Pedido no registrado:', e); })
+                .registerPromoOrder(payload);
+        }
+    } catch (e) { console.error(e); }
+}
+
+/* ---------- ADMIN: editor del pop-up de código (pestaña Pop-up) ---------- */
+function promoAdminRead_() {
+    var d = {};
+    PROMO_FIELDS.forEach(function (k) {
+        var e = document.getElementById('pa_' + k);
+        if (e) d[k] = e.value;
+    });
+    d.imageUrl = promoAdminImageUrl;
+    return d;
+}
+
+function promoAdminRefreshImg_() {
+    var img = document.getElementById('pa_imgPreview');
+    if (!img) return;
+    if (promoAdminImageUrl) { img.src = promoAdminImageUrl; img.style.display = 'block'; }
+    else { img.removeAttribute('src'); img.style.display = 'none'; }
+}
+
+function promoAdminFill_() {
+    var sd = (typeof storeData !== 'undefined' && storeData) ? storeData : {};
+    var saved = sd.promoPopup || {};
+    var d = Object.assign({}, PROMO_DEFAULTS, saved);
+    PROMO_FIELDS.forEach(function (k) {
+        var e = document.getElementById('pa_' + k);
+        if (e) e.value = (d[k] !== undefined && d[k] !== null) ? d[k] : '';
+    });
+    var pe = document.getElementById('pa_percent');
+    if (pe && !(saved.percent)) pe.value = promoStatus ? promoStatus.percent : '';
+    promoAdminImageUrl = saved.imageUrl || '';
+    promoAdminRefreshImg_();
+}
+
+function promoAdminLive_() {
+    var pct = promoStatus ? promoStatus.percent : 0;
+    promoApplyDesign_(promoAdminRead_(), pct);
+}
+
+function promoAdminPreview_() {
+    promoAdminLive_();
+    var ov = document.getElementById('promoLeadOverlay');
+    if (!ov) return;
+    document.getElementById('promoFormView').style.display = 'block';
+    document.getElementById('promoDoneView').style.display = 'none';
+    document.getElementById('promoLeadError').innerText = '';
+    ov.dataset.preview = '1';
+    ov.style.display = 'flex';
+}
+
+function promoAdminSave_() {
+    var d = promoAdminRead_();
+    var pct = Number(d.percent);
+    if (!(pct >= 1 && pct <= 99)) {
+        showToast('El descuento debe ser un número entre 1 y 99.', 'error');
+        return;
+    }
+    d.percent = String(Math.round(pct));
+    storeData.promoPopup = d;
+    saveStoreData();
+    showToast('Pop-up de código guardado. Se verá en la web al recargar.', 'success');
+}
+
+function promoAdminUpload_(event) {
+    var file = event.target.files[0];
+    if (!file) return;
+    if (!(window.google && google.script && google.script.run)) {
+        showToast('La subida requiere ejecutar la tienda desde Apps Script.', 'error');
+        return;
+    }
+    showToast('Subiendo imagen del pop-up...', 'info');
+    var reader = new FileReader();
+    reader.onload = function (e) {
+        google.script.run
+            .withSuccessHandler(function (url) {
+                promoAdminImageUrl = url;
+                promoAdminRefreshImg_();
+                promoAdminLive_();
+                showToast('Imagen subida. Recuerda guardar el pop-up.', 'success');
+            })
+            .withFailureHandler(function (err) {
+                console.error(err);
+                showToast('Error al subir la imagen del pop-up.', 'error');
+            })
+            .uploadImage(e.target.result, file.name, window.adminToken);
+    };
+    readImageForUpload(file, reader);
+}
+
+window.addEventListener('load', promoInit_);
+
+setInterval(function () {
+    var ov = document.getElementById('promoLeadOverlay');
+    var store = document.getElementById('storePopupOverlay');
+    if (ov && store && ov.style.display === 'flex' && store.style.display === 'flex') {
+        store.dataset.promoHid = '1';
+        store.style.display = 'none';
+    }
+}, 200);
 /* ------------------------- PASO 3 (reemplaza applyCartCoupon) ------------------------- */
 function applyCartCoupon() {
     var input = document.getElementById('cartCouponInput');
     var raw = input ? String(input.value || '').trim() : '';
-
-    // Solo un descuento por pedido: si ya hay uno aplicado, no se agrega otro.
-    if (promoCart || appliedCoupon) {
-        if (!(promoCart && raw.toUpperCase() === promoCart.code)) {
-            setCouponFeedback('Ya tienes un descuento aplicado. Quítalo para usar otro.', false);
-            return;
-        }
-    }
 
     if (!normalizeCouponText(raw)) {
         setCouponFeedback('Escribe tu cupón o código.', false);
