@@ -3779,6 +3779,56 @@ body.catalog-mode #catalogBackBar { display: flex; }
                                     <input type="color" id="pa_legalColor" oninput="promoAdminLive_()" class="w-full h-9 rounded-lg cursor-pointer border border-slate-300 p-0.5">
                                 </div>
                             </div>
+                            <div class="border-t border-slate-200 pt-3">
+                                <p class="text-[11px] font-bold text-slate-600 mb-2">Tipografía y alineación</p>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Alineación del texto</label>
+                                        <select id="pa_align" onchange="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                            <option value="left">Izquierda</option>
+                                            <option value="center">Centro</option>
+                                            <option value="right">Derecha</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tipo de letra</label>
+                                        <select id="pa_fontFamily" onchange="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                            <option value="inherit">Por defecto de la tienda</option>
+                                            <option value="Arial, Helvetica, sans-serif">Arial</option>
+                                            <option value="Georgia, 'Times New Roman', serif">Georgia (serif)</option>
+                                            <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                                            <option value="Verdana, sans-serif">Verdana</option>
+                                            <option value="Impact, 'Arial Narrow', sans-serif">Impact (llamativo)</option>
+                                            <option value="'Courier New', monospace">Courier New</option>
+                                            <option value="'Brush Script MT', cursive">Manuscrita</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tamaño etiqueta (px)</label>
+                                        <input type="number" min="8" max="60" id="pa_tagSize" oninput="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tamaño título (px)</label>
+                                        <input type="number" min="12" max="120" id="pa_titleSize" oninput="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tamaño subtítulo (px)</label>
+                                        <input type="number" min="8" max="80" id="pa_subtitleSize" oninput="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tamaño contexto (px)</label>
+                                        <input type="number" min="8" max="60" id="pa_contextSize" oninput="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tamaño botón (px)</label>
+                                        <input type="number" min="8" max="40" id="pa_btnSize" oninput="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Tamaño condiciones (px)</label>
+                                        <input type="number" min="8" max="40" id="pa_legalSize" oninput="promoAdminLive_()" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs">
+                                    </div>
+                                </div>
+                            </div>
                             <div class="flex gap-2">
                                 <button type="button" onclick="promoAdminPreview_()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2.5 rounded-xl text-xs transition-all">Ver vista previa</button>
                                 <button type="button" onclick="promoAdminSave_()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs transition-all">Guardar pop-up de código</button>
@@ -15795,12 +15845,21 @@ var PROMO_DEFAULTS = {
     fieldPlaceholder: '#94a3b8',
     btnBg: '#f59e0b',
     btnTextColor: '#064e3b',
-    legalColor: '#a8a29e'
+    legalColor: '#a8a29e',
+    align: 'left',
+    fontFamily: 'inherit',
+    tagSize: 12,
+    titleSize: 40,
+    subtitleSize: 20,
+    contextSize: 14,
+    btnSize: 14,
+    legalSize: 11
 };
 
 var PROMO_FIELDS = ['percent', 'tag', 'title', 'subtitle', 'context', 'legal', 'btnLabel', 'phName', 'phWa', 'phEmail', 'successText',
     'bgColor', 'tagColor', 'titleColor', 'subtitleColor', 'contextColor', 'fieldBg', 'fieldText', 'fieldPlaceholder',
-    'btnBg', 'btnTextColor', 'legalColor'];
+    'btnBg', 'btnTextColor', 'legalColor',
+    'align', 'fontFamily', 'tagSize', 'titleSize', 'subtitleSize', 'contextSize', 'btnSize', 'legalSize'];
 
 function promoClearLocal_() { try { localStorage.removeItem(PROMO_CODE_KEY); } catch (e) {} }
 
@@ -15841,6 +15900,19 @@ function promoApplyDesign_(src, percent) {
     setS('promoLeadSub', 'color', d.subtitleColor);
     setS('promoLeadCtx', 'color', d.contextColor);
     setS('promoLeadLegal', 'color', d.legalColor);
+    // Tipografía, tamaños y alineación del texto
+    var alignTxt = d.align || 'left';
+    setS('promoLeadPanel', 'fontFamily', d.fontFamily || 'inherit');
+    setS('promoLeadTag', 'fontSize', (d.tagSize || 12) + 'px');
+    setS('promoLeadTitle', 'fontSize', (d.titleSize || 40) + 'px');
+    setS('promoLeadSub', 'fontSize', (d.subtitleSize || 20) + 'px');
+    setS('promoLeadCtx', 'fontSize', (d.contextSize || 14) + 'px');
+    setS('promoLeadLegal', 'fontSize', (d.legalSize || 11) + 'px');
+    setS('promoLeadBtn', 'fontSize', (d.btnSize || 14) + 'px');
+    ['promoLeadTag', 'promoLeadTitle', 'promoLeadSub', 'promoLeadCtx', 'promoLeadLegal'].forEach(function (id) {
+        setS(id, 'textAlign', alignTxt);
+    });
+    setS('promoLeadBtn', 'textAlign', 'center');
     setS('promoDoneText', 'color', d.contextColor);
     ['promoName', 'promoWa', 'promoEmail'].forEach(function (id) {
         setS(id, 'background', d.fieldBg);
