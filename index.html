@@ -15832,7 +15832,7 @@ var PROMO_DEFAULTS = {
     legal: 'Al enviar aceptas recibir ofertas por correo y WhatsApp.',
     btnLabel: 'Quiero mi código',
     phName: 'Tu nombre',
-    phWa: 'WhatsApp (opcional)',
+    phWa: 'Tu WhatsApp (9 dígitos)',
     phEmail: 'Tu correo',
     successText: 'Pégalo en el campo "¿Tienes código?" de tu carrito. Es de un solo uso. También te lo enviamos a tu correo.',
     bgColor: '#064e3b',
@@ -16013,6 +16013,13 @@ function promoSubmit_() {
 
     if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         err.innerText = 'Escribe tu nombre y un correo válido.';
+        return;
+    }
+
+    var waDigits = wa.replace(/\D/g, '');
+    if (waDigits.length === 11 && waDigits.indexOf('51') === 0) waDigits = waDigits.substring(2);
+    if (!/^9\d{8}$/.test(waDigits)) {
+        err.innerText = 'Escribe tu WhatsApp: 9 dígitos y empieza con 9.';
         return;
     }
 
