@@ -2210,7 +2210,7 @@ body.catalog-mode #catalogBackBar { display: flex; }
         </div>
     </div>
 
-    <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" style="display: none;">
+    <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop" style="display: none;" onclick="if(event.target===this) closeQuickViewModal()">
         <div id="qvScroller" class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-emerald-100 overflow-hidden relative flex flex-col max-h-[92vh] overflow-y-auto">
             <button onclick="closeQuickViewModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full flex items-center justify-center transition-colors">
                 <i class="fa-solid fa-xmark text-sm"></i>
